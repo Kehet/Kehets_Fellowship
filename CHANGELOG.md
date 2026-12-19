@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.10.0](https://github.com/Kehet/Kehets_Fellowship/compare/2.9.0...2.10.0) (2026-12-19)
+
+
+### Features
+
+* **popup:** skip the rating window for groups under 15 seconds ([#49](https://github.com/Kehet/Kehets_Fellowship/issues/49)) ([ce154fb](https://github.com/Kehet/Kehets_Fellowship/commit/ce154fbc8b67ca3c68c153f5f498fa0e8ab163fd))
+
 ## [2.9.0](https://github.com/Kehet/Kehets_Fellowship/compare/2.8.0...2.9.0) (2026-11-21)
 
 
