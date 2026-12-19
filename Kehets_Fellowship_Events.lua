@@ -148,8 +148,7 @@ local SHORT_GROUP_SECONDS = 15
 
 -- Handle when the group is left
 function Fellowship:OnGroupLeft()
-    -- Store the players in the previous group
-    previousGroupMembers = partyMembers
+    local groupMembers = partyMembers
 
     -- Clear the current party members table
     partyMembers = {}
@@ -159,6 +158,14 @@ function Fellowship:OnGroupLeft()
 
     local groupJoinedAt = self.groupJoinedAt
     self.groupJoinedAt = nil
+
+    -- Nobody joined, for example an invite that was declined. Keep the last real group and say nothing.
+    if next(groupMembers) == nil then
+        return
+    end
+
+    -- Store the players in the previous group
+    previousGroupMembers = groupMembers
 
     -- A group this short is usually a misclick or an instant disband, so do not open the window for it
     if groupJoinedAt and GetTime() - groupJoinedAt < SHORT_GROUP_SECONDS then
