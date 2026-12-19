@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.10.1](https://github.com/Kehet/Kehets_Fellowship/compare/2.10.0...2.10.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **popup:** stay silent when a group ends before anyone joins ([#51](https://github.com/Kehet/Kehets_Fellowship/issues/51)) ([5080976](https://github.com/Kehet/Kehets_Fellowship/commit/5080976d2af288762035936fd8ea470a5caa8f4b))
+
 ## [2.10.0](https://github.com/Kehet/Kehets_Fellowship/compare/2.9.0...2.10.0) (2026-12-19)
 
 
