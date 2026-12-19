@@ -17,6 +17,8 @@ When you leave a group, a window opens with every player from that group. For ea
 - Add comma-separated tags and press Enter to save them.
 - Click a preset tag button to add that tag, or click it again to remove it. A lit button means the player has the tag. Change the list of presets with Edit Preset Tags on the settings page.
 
+If the group lasted under 15 seconds, the window does not open. Chat shows a short message instead, and you can open the window with the minimap button or `/fellow reopen`.
+
 The window adds the role each player had in the group (Tank, Healer or DPS) to their tags, unless they already have that tag.
 
 When a player is removed from your group by a kick vote, Fellowship adds the `Vote-kicked` tag to them and adds the kick reason to their note.
