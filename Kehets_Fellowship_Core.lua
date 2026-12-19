@@ -344,6 +344,11 @@ function Fellowship:UpdatePartyMembers()
     local playerName, playerRealm = UnitName("player")
     local fullPlayerName = GetFullPlayerName(playerName, playerRealm)
 
+    -- Remember when the group started, to skip the rating window for very short groups
+    if IsInGroup() and not self.groupJoinedAt then
+        self.groupJoinedAt = GetTime()
+    end
+
     for _, unit in ipairs(GetGroupUnits()) do
         self:ProcessGroupUnit(unit, fullPlayerName, instanceID)
     end

@@ -143,6 +143,9 @@ function Fellowship:ShowResetConfirmation()
     StaticPopup_Show("KEHETS_FELLOWSHIP_RESET", CountPlayers())
 end
 
+-- Groups shorter than this many seconds do not open the rating window when they end
+local SHORT_GROUP_SECONDS = 15
+
 -- Handle when the group is left
 function Fellowship:OnGroupLeft()
     -- Store the players in the previous group
@@ -153,6 +156,19 @@ function Fellowship:OnGroupLeft()
 
     -- A kick vote does not carry over to the next group
     self.pendingKick = nil
+
+    local groupJoinedAt = self.groupJoinedAt
+    self.groupJoinedAt = nil
+
+    -- A group this short is usually a misclick or an instant disband, so do not open the window for it
+    if groupJoinedAt and GetTime() - groupJoinedAt < SHORT_GROUP_SECONDS then
+        if self.db.profile.minimap.hide then
+            self:Print("The group lasted under " .. SHORT_GROUP_SECONDS .. " seconds, so the rating window did not open. Use '/fellow reopen' to open it.")
+        else
+            self:Print("The group lasted under " .. SHORT_GROUP_SECONDS .. " seconds, so the rating window did not open. Left-click the minimap button to open it.")
+        end
+        return
+    end
 
     -- Show the popup with the players
     self:ShowPreviousGroupPopup()
